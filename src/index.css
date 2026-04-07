@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;800&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Cairo", sans-serif;
+
+  --color-primary: #173124;
+  --color-primary-container: #2d4739;
+  --color-on-primary: #ffffff;
+  --color-secondary: #5c614d;
+  --color-secondary-container: #e0e5cc;
+  --color-tertiary: #472200;
+  --color-tertiary-container: #683400;
+  --color-tertiary-fixed: #ffdcc4;
+  --color-on-tertiary-fixed: #2f1400;
+  --color-surface: #fff8f3;
+  --color-surface-container: #f6ece1;
+  --color-surface-container-low: #fcf2e7;
+  --color-surface-container-high: #f1e7dc;
+  --color-surface-container-highest: #ebe1d6;
+  --color-on-surface: #1f1b14;
+  --color-on-surface-variant: #424844;
+  --color-outline: #727973;
+  --color-outline-variant: #c2c8c2;
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-body text-on-surface antialiased;
+  }
+  
+  [dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+  
+  [dir="rtl"] .font-headline {
+    font-family: var(--font-arabic);
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .primary-gradient {
+    background: linear-gradient(135deg, #173124 0%, #2d4739 100%);
+  }
+  
+  .glass-effect {
+    background: rgba(255, 248, 243, 0.8);
+    backdrop-filter: blur(20px);
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
